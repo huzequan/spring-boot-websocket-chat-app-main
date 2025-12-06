@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Spring Boot WebSocket 聊天应用</title>
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<noscript>
+    <h2>抱歉！您的浏览器不支持Javascript</h2>
+</noscript>
+
+<!-- 用户名输入页面 -->
+<div id="username-page">
+    <div class="username-page-container">
+        <h1 class="title">输入您的用户名进入聊天室</h1>
+        <form id="usernameForm" name="usernameForm">
+            <div class="form-group">
+                <!-- 用户名输入框 -->
+                <input type="text" id="name" placeholder="用户名" autocomplete="off" class="form-control" />
+            </div>
+            <div class="form-group">
+                <!-- 开始聊天按钮 -->
+                <button type="submit" class="accent username-submit">开始聊天</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 聊天页面（初始隐藏） -->
+<div id="chat-page" class="hidden">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Spring WebSocket 聊天演示 - By Alibou</h2>
+        </div>
+        <div class="connecting">
+            正在连接...
+        </div>
+        
+        <!-- 在线用户列表 -->
+        <div class="online-users">
+            <h3>在线用户</h3>
+            <ul id="onlineUserList"></ul>
+        </div>
+        
+        <!-- 消息显示区域 -->
+        <ul id="messageArea">
+
+        </ul>
+        <!-- 消息发送表单 -->
+        <form id="messageForm" name="messageForm">
+            <div class="form-group">
+                <div class="input-group clearfix">
+                    <!-- 消息输入框 -->
+                    <input type="text" id="message" placeholder="输入消息..." autocomplete="off" class="form-control"/>
+                    <!-- 发送按钮 -->
+                    <button type="submit" class="primary">发送</button>
+                </div>
+            </div>
+        </form>
+        
+        <!-- 私聊消息发送表单 -->
+        <form id="privateMessageForm" name="privateMessageForm" class="hidden">
+            <div class="form-group">
+                <label for="recipient">发送给:</label>
+                <select id="recipient" class="form-control"></select>
+            </div>
+            <div class="form-group">
+                <div class="input-group clearfix">
+                    <!-- 私聊消息输入框 -->
+                    <input type="text" id="privateMessage" placeholder="输入私聊消息..." autocomplete="off" class="form-control"/>
+                    <!-- 发送按钮 -->
+                    <button type="submit" class="primary">发送私聊</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 引入必要的JavaScript库 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
